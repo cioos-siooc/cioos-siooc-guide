@@ -5,5 +5,10 @@
     "aliases": [
       "latest"
     ]
+  },
+  {
+    "version": "add-controlled-vocabulary-finder",
+    "title": "add-controlled-vocabulary-finder",
+    "aliases": []
   }
 ]
