@@ -38,6 +38,7 @@ nav:
       - ./guide/faircare.md
       - ./guide/recommendations.md
       - ./guide/dictionnaire.md
+      - ./guide/vocabulaire.md
       - ./guide/template.md
       - ./guide/sensitivedata.md
       - ./guide/ressources.md

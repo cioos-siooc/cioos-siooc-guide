@@ -17,7 +17,7 @@ Following the definition from DataCite, research outputs cover a wide range of r
 Yes/No, if possible, please specify
 
 **Q2. Guidance**   
-For ingestion into CIOOS, it is preferred that your research output contains at least one EOV. A list of the EOVs supported by CIOOS can be found [here](https://cioos.ca/essential-ocean-variables/). The Global Ocean Observing System (GOOS) Expert Panels have identified the EOVs based on their impact and feasibility, and a list of EOVs can be found [here](https://goosocean.org/what-we-do/framework/essential-ocean-variables/), and a list of ECV [here](https://gcos.wmo.int/site/global-climate-observing-system-gcos/essential-climate-variables).  
+For ingestion into CIOOS, it is preferred that your research output contains at least one EOV. A list of the EOVs supported by CIOOS can be found [here](https://cioos.ca/essential-ocean-variables/). The Global Ocean Observing System (GOOS) Expert Panels have identified the EOVs based on their impact and feasibility, and a list of EOVs can be found [here](https://goosocean.org/what-we-do/framework/essential-ocean-variables/), and a list of ECV [here](https://gcos.wmo.int/site/global-climate-observing-system-gcos/essential-climate-variables). To help pick the matching controlled-vocabulary term for your EOV/ECV (and for your instruments and platforms), see the [Controlled Vocabulary Finder](../guide/vocabulaire.en.md).  
 Please note that there is overlap between the EOVs and the ECVs, and both contain sub-variables and derived products as well in their specification sheets. 
   
 
