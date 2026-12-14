@@ -901,7 +901,7 @@
 <p>Il vous oriente vers <strong>la bonne collection NVS et, lorsqu'il existe, le bon terme général</strong> — il ne tente pas de deviner le code de paramètre exact pour chaque mesure possible (il en existe des milliers, et le bon choix dépend souvent de détails que vous seul connaissez). Pour chaque variable, il pose plutôt deux questions complémentaires — <strong>les unités</strong> et <strong>où la mesure est prise</strong> — et utilise vos réponses pour affiner le lien de recherche <strong>P01</strong> fourni, afin que cette recherche s'approche beaucoup plus du terme exact. Choisissez-y la meilleure correspondance comme mot final.</p>
 </div>
 <figure style="margin: 1.5rem 0; overflow-x: auto;">
-<svg viewBox="0 0 1040 660" role="img" aria-label="The Controlled Vocabulary Finder runs three independent pick-lists — variable, instrument, platform — not one linear path. The variable path has two parallel outcomes: a direct A05 essential-variable term when one exists, and a live P01/P02 search refined by the units and measurement-context you pick. Instrument and platform resolve directly to L05/L06 terms. All outcomes feed one running summary you copy into your DMP.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" role="img" aria-label="The Controlled Vocabulary Finder runs three independent pick-lists — variable, instrument, platform — not one linear path. The variable path has two parallel outcomes: a direct A05 essential-variable term when one exists, and a live P01/P02 search refined by units and measurement context. Instrument and platform resolve directly to L05/L06 terms. All outcomes feed one running summary you copy into your DMP.">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
@@ -910,141 +910,101 @@
 
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: currentColor; }
-    .lbl { font-size: 12px; }
-    .lbl-sm { font-size: 10.5px; }
-    .arrow-lbl { font-size: 10px; opacity: .75; }
-    .box { fill: none; stroke: currentColor; stroke-width: 1.3; rx: 7; }
+    .lbl { font-size: 13px; }
+    .arrow-lbl { font-size: 10.5px; opacity: .72; }
+    .col-head { font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; opacity: .72; }
+    .box { stroke: currentColor; stroke-width: 1.3; }
     .box-direct { fill: color-mix(in srgb, currentColor 7%, transparent); }
-    .box-search { stroke-dasharray: 5 3; }
-    .box-start { fill: color-mix(in srgb, currentColor 12%, transparent); rx: 16; }
+    .box-search { fill: color-mix(in srgb, currentColor 7%, transparent); stroke-dasharray: 5 3; }
+    .box-start { fill: color-mix(in srgb, currentColor 12%, transparent); stroke: none; }
     .edge { stroke: currentColor; stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
-    .edge-dashed { stroke-dasharray: 4 3; }
-    .col-head { font-weight: 600; font-size: 12.5px; }
   </style>
 
   <!-- start -->
-  <rect class="box box-start" x="320" y="14" width="400" height="34"/>
-  <text class="lbl" x="520" y="35" text-anchor="middle">Pick what applies, in any order — not a single forced path</text>
+  <rect class="box box-start" x="480" y="14" width="260" height="36" rx="18"/>
+  <text class="lbl" x="610" y="37" text-anchor="middle">Pick any of the three, in any order</text>
 
-  <!-- fan-out edges to three columns -->
-  <path class="edge" d="M 430,48 C 430,65 180,65 180,90"/>
-  <path class="edge" d="M 520,48 L 520,90"/>
-  <path class="edge" d="M 610,48 C 610,65 870,65 870,90"/>
+  <!-- fan-out -->
+  <path class="edge" d="M 560,50 C 500,70 240,70 150,88"/>
+  <path class="edge" d="M 650,50 L 670,88"/>
+  <path class="edge" d="M 720,50 C 800,70 940,70 970,88"/>
 
-  <!-- ===================== COLUMN A: VARIABLE ===================== -->
-  <text class="col-head" x="180" y="82" text-anchor="middle">Variable (EOV / ECV)</text>
+  <!-- column headers -->
+  <text class="col-head" x="150" y="66" text-anchor="middle">Variable</text>
+  <text class="col-head" x="670" y="66" text-anchor="middle">Instrument</text>
+  <text class="col-head" x="970" y="66" text-anchor="middle">Platform</text>
 
-  <rect class="box box-direct" x="40" y="90" width="280" height="46"/>
-  <text class="lbl" x="180" y="108" text-anchor="middle">EOV/ECV category</text>
-  <text class="lbl-sm" x="180" y="124" text-anchor="middle" opacity=".75">4 groups (Physics, Biogeochem, Bio/Eco, Cross-disc.)</text>
+  <!-- ================= COLUMN A: variable ================= -->
+  <rect class="box box-direct" x="40" y="90" width="220" height="42" rx="8"/>
+  <text class="lbl" x="150" y="116" text-anchor="middle">Variable category</text>
 
-  <path class="edge" d="M 180,136 L 180,160"/>
-  <text class="arrow-lbl" x="192" y="150">choose</text>
+  <path class="edge" d="M 150,132 L 150,158"/>
+  <rect class="box box-direct" x="40" y="158" width="220" height="42" rx="8"/>
+  <text class="lbl" x="150" y="184" text-anchor="middle">Pick a variable</text>
 
-  <rect class="box box-direct" x="40" y="160" width="280" height="46"/>
-  <text class="lbl" x="180" y="178" text-anchor="middle">Specific variable</text>
-  <text class="lbl-sm" x="180" y="194" text-anchor="middle" opacity=".75">e.g. &#8220;Dissolved oxygen&#8221;</text>
+  <!-- branch right: A05 direct term -->
+  <path class="edge" d="M 260,179 L 300,179"/>
+  <rect class="box box-direct" x="300" y="158" width="220" height="42" rx="8"/>
+  <text class="lbl" x="410" y="184" text-anchor="middle">A05 term (direct)</text>
 
-  <!-- branch to A05 (direct, right) -->
-  <path class="edge" d="M 320,175 C 360,175 360,175 395,175"/>
-  <rect class="box box-direct" x="395" y="152" width="225" height="46"/>
-  <text class="lbl" x="507" y="170" text-anchor="middle">A05 essential-variable term</text>
-  <text class="lbl-sm" x="507" y="186" text-anchor="middle" opacity=".75">direct lookup — only when one exists</text>
+  <!-- continue down: units -->
+  <path class="edge" d="M 150,200 L 150,226"/>
+  <rect class="box box-direct" x="40" y="226" width="220" height="42" rx="8"/>
+  <text class="lbl" x="150" y="252" text-anchor="middle">Pick units</text>
 
-  <!-- branch down to units + context -->
-  <path class="edge" d="M 130,206 L 130,250"/>
-  <path class="edge" d="M 230,206 L 230,250"/>
+  <path class="edge" d="M 150,268 L 150,294"/>
+  <rect class="box box-direct" x="40" y="294" width="220" height="42" rx="8"/>
+  <text class="lbl" x="150" y="320" text-anchor="middle">Pick context</text>
 
-  <rect class="box box-direct" x="40" y="250" width="180" height="46"/>
-  <text class="lbl" x="130" y="268" text-anchor="middle">Units</text>
-  <text class="lbl-sm" x="130" y="284" text-anchor="middle" opacity=".75">P06, 12 groups</text>
+  <path class="edge" d="M 150,336 L 150,362"/>
+  <rect class="box box-search" x="40" y="362" width="220" height="50" rx="8"/>
+  <text class="lbl" x="150" y="392" text-anchor="middle">Refined P01/P02 search</text>
 
-  <rect class="box box-direct" x="230" y="250" width="180" height="46"/>
-  <text class="lbl" x="320" y="268" text-anchor="middle">Measurement context</text>
-  <text class="lbl-sm" x="320" y="284" text-anchor="middle" opacity=".75">water column / surface / floor / air&#8230;</text>
+  <!-- ================= COLUMN B: instrument ================= -->
+  <rect class="box box-direct" x="560" y="90" width="220" height="42" rx="8"/>
+  <text class="lbl" x="670" y="116" text-anchor="middle">Instrument category</text>
 
-  <!-- converge units+context -> refined search -->
-  <path class="edge" d="M 130,296 C 130,320 230,320 230,320"/>
-  <path class="edge" d="M 320,296 C 320,320 230,320 230,320"/>
-  <path class="edge edge-dashed" d="M 230,320 L 230,345"/>
+  <path class="edge" d="M 670,132 L 670,158"/>
+  <rect class="box box-direct" x="560" y="158" width="220" height="42" rx="8"/>
+  <text class="lbl" x="670" y="184" text-anchor="middle">Pick an instrument</text>
 
-  <rect class="box box-search" x="60" y="345" width="340" height="50"/>
-  <text class="lbl" x="230" y="364" text-anchor="middle">P01 / P02 live search</text>
-  <text class="lbl-sm" x="230" y="381" text-anchor="middle" opacity=".75">query = variable + units + context</text>
+  <path class="edge" d="M 670,200 L 670,226"/>
+  <text class="arrow-lbl" x="683" y="217">direct lookup</text>
+  <rect class="box box-direct" x="560" y="226" width="220" height="42" rx="8"/>
+  <text class="lbl" x="670" y="252" text-anchor="middle">L05 term (direct)</text>
 
-  <!-- A05 box down to summary -->
-  <path class="edge" d="M 507,198 L 507,470 L 340,470"/>
-  <!-- refined search box down to summary -->
-  <path class="edge" d="M 230,395 L 230,470 L 340,470"/>
+  <!-- ================= COLUMN C: platform ================= -->
+  <rect class="box box-direct" x="860" y="90" width="220" height="42" rx="8"/>
+  <text class="lbl" x="970" y="116" text-anchor="middle">Platform category</text>
 
-  <!-- ===================== COLUMN B: INSTRUMENT ===================== -->
-  <text class="col-head" x="520" y="82" text-anchor="middle">Instrument</text>
+  <path class="edge" d="M 970,132 L 970,158"/>
+  <rect class="box box-direct" x="860" y="158" width="220" height="42" rx="8"/>
+  <text class="lbl" x="970" y="184" text-anchor="middle">Pick a platform</text>
 
-  <rect class="box box-direct" x="430" y="90" width="180" height="46"/>
-  <text class="lbl" x="520" y="108" text-anchor="middle">Instrument category</text>
-  <text class="lbl-sm" x="520" y="124" text-anchor="middle" opacity=".75">L05, 9 groups</text>
+  <path class="edge" d="M 970,200 L 970,226"/>
+  <text class="arrow-lbl" x="983" y="217">direct lookup</text>
+  <rect class="box box-direct" x="860" y="226" width="220" height="42" rx="8"/>
+  <text class="lbl" x="970" y="252" text-anchor="middle">L06 term (direct)</text>
 
-  <path class="edge" d="M 520,136 L 520,160"/>
-  <text class="arrow-lbl" x="532" y="150">choose</text>
+  <!-- ================= convergence ================= -->
+  <path class="edge" d="M 150,412 L 150,440 L 480,440 L 480,470"/>
+  <path class="edge" d="M 410,200 L 410,470"/>
+  <path class="edge" d="M 670,268 L 670,470"/>
+  <path class="edge" d="M 970,268 L 970,440 L 740,440 L 740,470"/>
 
-  <rect class="box box-direct" x="430" y="160" width="180" height="46"/>
-  <text class="lbl" x="520" y="178" text-anchor="middle">Specific instrument</text>
-  <text class="lbl-sm" x="520" y="194" text-anchor="middle" opacity=".75">e.g. &#8220;CTD&#8221;</text>
+  <rect class="box box-direct" x="480" y="470" width="260" height="46" rx="8"/>
+  <text class="lbl" x="610" y="498" text-anchor="middle">Running summary</text>
 
-  <path class="edge" d="M 520,206 L 520,250"/>
-  <text class="arrow-lbl" x="533" y="232">direct lookup</text>
-
-  <rect class="box box-direct" x="430" y="250" width="180" height="46"/>
-  <text class="lbl" x="520" y="268" text-anchor="middle">L05 term</text>
-  <text class="lbl-sm" x="520" y="284" text-anchor="middle" opacity=".75">e.g. SDN:L05::130 &#8220;CTD&#8221;</text>
-
-  <path class="edge edge-dashed" d="M 610,273 L 660,273"/>
-  <text class="arrow-lbl" x="665" y="277">optional</text>
-  <rect class="box box-search" x="660" y="250" width="180" height="46"/>
-  <text class="lbl" x="750" y="268" text-anchor="middle">L22 catalogue</text>
-  <text class="lbl-sm" x="750" y="284" text-anchor="middle" opacity=".75">exact manufacturer / model</text>
-
-  <path class="edge" d="M 520,296 L 520,470 L 660,470"/>
-
-  <!-- ===================== COLUMN C: PLATFORM ===================== -->
-  <text class="col-head" x="870" y="82" text-anchor="middle">Platform</text>
-
-  <rect class="box box-direct" x="780" y="90" width="180" height="46"/>
-  <text class="lbl" x="870" y="108" text-anchor="middle">Platform category</text>
-  <text class="lbl-sm" x="870" y="124" text-anchor="middle" opacity=".75">L06, 10 groups</text>
-
-  <path class="edge" d="M 870,136 L 870,160"/>
-  <text class="arrow-lbl" x="882" y="150">choose</text>
-
-  <rect class="box box-direct" x="780" y="160" width="180" height="46"/>
-  <text class="lbl" x="870" y="178" text-anchor="middle">Specific platform</text>
-  <text class="lbl-sm" x="870" y="194" text-anchor="middle" opacity=".75">e.g. &#8220;moored surface buoy&#8221;</text>
-
-  <path class="edge" d="M 870,206 L 870,250"/>
-  <text class="arrow-lbl" x="883" y="232">direct lookup</text>
-
-  <rect class="box box-direct" x="780" y="250" width="180" height="46"/>
-  <text class="lbl" x="870" y="268" text-anchor="middle">L06 term</text>
-  <text class="lbl-sm" x="870" y="284" text-anchor="middle" opacity=".75">e.g. SDN:L06::41</text>
-
-  <path class="edge" d="M 870,296 L 870,470 L 700,470"/>
-
-  <!-- ===================== SUMMARY / COPY ===================== -->
-  <rect class="box box-direct" x="340" y="447" width="360" height="46"/>
-  <text class="lbl" x="520" y="465" text-anchor="middle">Running summary</text>
-  <text class="lbl-sm" x="520" y="481" text-anchor="middle" opacity=".75">every term you&#8217;ve added, any mix of the three</text>
-
-  <path class="edge" d="M 520,493 L 520,520"/>
-
-  <rect class="box box-direct" x="380" y="520" width="280" height="42"/>
-  <text class="lbl" x="520" y="546" text-anchor="middle">Copy &#8594; paste into your DMP</text>
+  <path class="edge" d="M 610,516 L 610,546"/>
+  <rect class="box box-direct" x="520" y="546" width="180" height="42" rx="8"/>
+  <text class="lbl" x="610" y="572" text-anchor="middle">Copy to DMP</text>
 
   <!-- legend -->
-  <g transform="translate(40, 600)">
-    <rect class="box box-direct" x="0" y="0" width="22" height="16"/>
-    <text class="lbl-sm" x="30" y="12">direct NVS term lookup (one click, one code)</text>
-    <rect class="box box-search" x="420" y="0" width="22" height="16"/>
-    <text class="lbl-sm" x="450" y="12">live NVS search, refined by what you picked</text>
+  <g transform="translate(40, 612)">
+    <rect class="box box-direct" x="0" y="0" width="22" height="16" rx="4"/>
+    <text class="arrow-lbl" x="30" y="12">direct NVS term (one click, one verified code)</text>
+    <rect class="box box-search" x="400" y="0" width="22" height="16" rx="4"/>
+    <text class="arrow-lbl" x="430" y="12">live NVS search, refined by what you picked</text>
   </g>
 </svg>
 
