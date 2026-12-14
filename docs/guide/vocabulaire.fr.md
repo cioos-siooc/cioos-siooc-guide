@@ -102,7 +102,7 @@ Choisissez, dans les trois sections ci-dessous (en anglais pour l'instant), la v
 
   <!-- ================= convergence ================= -->
   <path class="edge" d="M 150,412 L 150,440 L 480,440 L 480,470"/>
-  <path class="edge" d="M 410,200 L 410,470"/>
+  <path class="edge" d="M 410,200 L 410,420 L 540,420 L 540,470"/>
   <path class="edge" d="M 670,268 L 670,470"/>
   <path class="edge" d="M 970,268 L 970,440 L 740,440 L 740,470"/>
 
@@ -124,7 +124,6 @@ Choisissez, dans les trois sections ci-dessous (en anglais pour l'instant), la v
 
 <figcaption style="font-size: .85rem; opacity: .8; margin-top: .6rem;">L'outil est constitué de trois listes de choix indépendantes, et non d'un seul parcours linéaire. Les cases pleines mènent directement à un terme NVS vérifié; la case en pointillés représente une <em>recherche en direct</em> qui s'affine à mesure que vous ajoutez les unités et le contexte de mesure, plutôt que de deviner un code P01 potentiellement erroné.</figcaption>
 </figure>
-
 <div class="cv-tool" id="cv-tool">
 
 <style>
